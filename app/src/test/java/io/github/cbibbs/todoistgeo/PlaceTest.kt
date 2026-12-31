@@ -26,4 +26,13 @@ class PlaceTest {
             assertNull(it, parseCoordinates(it))
         }
     }
+
+    @Test fun `an empty list survives a save and load`() {
+        assertEquals(emptyList<Place>(), placesFromJson(emptyList<Place>().toJson()))
+    }
+
+    @Test fun `coordinates at the limits parse`() {
+        assertEquals(90.0 to 180.0, parseCoordinates("90,180"))
+        assertEquals(-90.0 to -180.0, parseCoordinates("-90,-180"))
+    }
 }
