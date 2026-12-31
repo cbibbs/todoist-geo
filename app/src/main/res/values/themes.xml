@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.TodoistGeo" parent="@android:style/Theme.Material.Light.NoActionBar" />
+</resources>
