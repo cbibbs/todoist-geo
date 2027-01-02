@@ -20,4 +20,15 @@ class TaskListTextTest {
         assertEquals(MAX_LINES, lines.size)
         assertEquals("…and 13 more", lines.last())
     }
+
+    @Test fun `the first line is a whole task, for the collapsed notification`() {
+        val text = taskListText(listOf(TodoistTask("Buy milk", 4, null), TodoistTask("Buy eggs", 1, "today")))
+        assertEquals("• Buy milk\n• Buy eggs (today)", text)
+    }
+
+    @Test fun `one task too many hides two, since the count needs a line`() {
+        val lines = taskListText(tasks(MAX_LINES + 1)).lines()
+        assertEquals(MAX_LINES, lines.size)
+        assertEquals("…and 2 more", lines.last())
+    }
 }
